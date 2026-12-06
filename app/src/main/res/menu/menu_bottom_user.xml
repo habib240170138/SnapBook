@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ===== MENU BAWAH: USER (PELANGGAN) ===== -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_beranda" android:icon="@drawable/ic_home" android:title="@string/beranda" />
+    <item android:id="@+id/nav_paket" android:icon="@drawable/ic_paket" android:title="@string/paket" />
+    <item android:id="@+id/nav_portofolio" android:icon="@drawable/ic_portofolio" android:title="@string/galeri" />
+    <item android:id="@+id/nav_promo" android:icon="@drawable/ic_promo" android:title="@string/promo" />
+    <item android:id="@+id/nav_booking" android:icon="@drawable/ic_riwayat" android:title="@string/riwayat" />
+</menu>

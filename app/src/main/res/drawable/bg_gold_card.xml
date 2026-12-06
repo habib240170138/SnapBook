@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ===== KARTU PROMO: emas metalik diagonal ===== -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="315"
+        android:centerColor="#D4AF37"
+        android:endColor="#A67C00"
+        android:startColor="#F7E7A1" />
+    <corners android:radius="22dp" />
+</shape>

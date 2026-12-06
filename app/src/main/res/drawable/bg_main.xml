@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ===== LATAR UTAMA: gradasi perunggu gelap ke hitam + tekstur garis halus ===== -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:centerColor="#0E0E10"
+                android:endColor="#050506"
+                android:startColor="#221B10"
+                android:type="linear" />
+        </shape>
+    </item>
+    <item>
+        <bitmap
+            android:src="@drawable/tex_hatch"
+            android:tileMode="repeat" />
+    </item>
+</layer-list>
