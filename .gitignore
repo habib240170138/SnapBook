@@ -1,0 +1,12 @@
+# ### Build & IDE ###
+build/
+.gradle/
+.idea/
+local.properties
+*.iml
+captures/
+
+# ### RAHASIA: jangan pernah diunggah ###
+*.jks
+*.keystore
+keystore.properties

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- ===== 1. IZIN & FITUR ===== -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_launcher"
+        android:label="SnapBook"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SnapBook">
+
+        <!-- ===== 2. HALAMAN PEMBUKA (LAUNCHER) ===== -->
+        <activity android:name=".ui.auth.SplashActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- ===== 3. AUTENTIKASI ===== -->
+        <activity android:name=".ui.auth.LoginActivity" android:exported="false" />
+        <activity android:name=".ui.auth.RegisterActivity" android:exported="false" />
+
+        <!-- ===== 4. HALAMAN UTAMA (ADMIN & USER) ===== -->
+        <activity android:name=".ui.main.MainActivity" android:exported="false" />
+
+        <!-- ===== 5. PAKET ===== -->
+        <activity android:name=".ui.paket.DetailPaketActivity" android:exported="false" />
+        <activity android:name=".ui.paket.FormPaketActivity" android:exported="false" />
+
+        <!-- ===== 6. PORTOFOLIO ===== -->
+        <activity android:name=".ui.portofolio.FormPortofolioActivity" android:exported="false" />
+        <activity android:name=".ui.portofolio.PhotoViewActivity" android:exported="false" />
+
+        <!-- ===== 7. BOOKING ===== -->
+        <activity android:name=".ui.booking.FormBookingActivity" android:exported="false" />
+        <activity android:name=".ui.booking.DetailBookingActivity" android:exported="false" />
+
+        <!-- ===== 7b. PROMO (Admin) ===== -->
+        <activity android:name=".ui.promo.FormPromoActivity" android:exported="false" />
+
+        <!-- ===== 8. FILEPROVIDER (untuk kamera) ===== -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

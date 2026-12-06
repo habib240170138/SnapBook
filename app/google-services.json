@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "28666910173",
+    "project_id": "snapbook-8ec95",
+    "storage_bucket": "snapbook-8ec95.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:28666910173:android:b8550ce9f52a4d22f59234",
+        "android_client_info": {
+          "package_name": "com.example.snapbook"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCtaLavaLiN8ZnbjXMPiri9vm2ojEYuqXI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
