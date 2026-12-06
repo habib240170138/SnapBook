@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ===== HALAMAN 6: DETAIL PAKET ===== -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:titleTextAppearance="@style/Snap.ToolbarTitle"
+        app:subtitleTextAppearance="@style/Snap.ToolbarSubtitle" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@drawable/bg_divider_gold" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+    <!-- ### Foto paket ### -->
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/imgFoto"
+        android:layout_width="match_parent"
+        android:layout_height="240dp"
+        android:background="#22FFFFFF"
+        android:contentDescription="@string/foto_paket"
+        android:scaleType="centerCrop"
+        app:shapeAppearanceOverlay="@style/Snap.RoundImageBig" />
+
+    <!-- ### Nama, harga, durasi ### -->
+    <TextView
+        android:id="@+id/tvBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_badge_gold"
+        android:letterSpacing="0.15"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="3dp"
+        android:text="@string/paket_populer"
+        android:textColor="@color/ink"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/tvNama"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text=""
+        android:textColor="@color/cream"
+        android:textSize="28sp"
+        android:fontFamily="serif"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvHargaAsli"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text=""
+        android:textColor="@color/muted"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/tvHarga"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text=""
+        android:textColor="@color/gold_light"
+        android:textSize="24sp"
+        android:fontFamily="serif"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvDurasi"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text=""
+        android:textColor="@color/muted"
+        android:textSize="14sp"
+        android:letterSpacing="0.06" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_marginTop="16dp"
+        android:layout_height="1dp"
+        android:background="@drawable/bg_divider_gold" />
+
+    <!-- ### Isi paket (fitur) ### -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/yang_kamu_dapatkan"
+        android:textColor="@color/gold"
+        android:textSize="11sp"
+        android:letterSpacing="0.15"
+        android:textAllCaps="true" />
+
+    <TextView
+        android:id="@+id/tvFitur"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text=""
+        android:textColor="@color/cream"
+        android:textSize="15sp"
+        android:lineSpacingExtra="6dp" />
+
+    <!-- ### Deskripsi ### -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="@string/tentang_paket"
+        android:textColor="@color/gold"
+        android:textSize="11sp"
+        android:letterSpacing="0.15"
+        android:textAllCaps="true" />
+
+    <TextView
+        android:id="@+id/tvDeskripsi"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text=""
+        android:textColor="@color/cream"
+        android:textSize="15sp"
+        android:lineSpacingExtra="4dp" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnBooking"
+        style="@style/Snap.Button.Gold"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:text="@string/booking_sekarang" />
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
