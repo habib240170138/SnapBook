@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SnapBook — Booking Studio Foto</title>
+<meta name="description" content="SnapBook: aplikasi booking studio fotografi. Pilih paket, pakai kode promo, pesan jadwal, dan unduh APK-nya di sini.">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<!-- ### 1. Progress scroll (digerakkan ScrollTrigger) ### -->
+<div class="progress" id="progress"></div>
+
+<!-- ### 2. Navigasi ### -->
+<header class="nav">
+  <a class="brand" href="#top">Snap<span>Book</span></a>
+  <nav>
+    <a href="#fitur">Fitur</a>
+    <a href="#paket">Paket</a>
+    <a href="#cara">Cara pakai</a>
+    <a class="btn btn-sm" href="#unduh" data-download>Unduh APK</a>
+  </nav>
+</header>
+
+<main id="top">
+<!-- ### 3. Hero: judul muncul per kata ### -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Studio foto di genggamanmu</p>
+    <h1 class="split" id="heroTitle">Booking sesi foto, tanpa ribet chat berulang-ulang.</h1>
+    <p class="lead" id="heroLead">Pilih paket, pakai kode promo, tentukan jadwal. Admin menerima, kamu tinggal datang dan bergaya.</p>
+    <div class="cta">
+      <a class="btn" href="#unduh" data-download>Unduh APK</a>
+      <a class="btn btn-ghost" href="#fitur">Lihat fitur</a>
+    </div>
+  </div>
+  <div class="phone-wrap" id="phoneWrap">
+    <div class="phone" id="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <p class="s-hi">Halo, Pelanggan</p>
+        <div class="s-promo"><b>20% OFF</b><small>KODE: SNAP20</small></div>
+        <div class="s-row"><i></i><div><b>Paket Prewedding</b><small>Rp 2.500.000</small></div></div>
+        <div class="s-row"><i></i><div><b>Paket Wisuda</b><small>Rp 750.000</small></div></div>
+        <div class="s-row"><i></i><div><b>Paket Keluarga</b><small>Rp 1.200.000</small></div></div>
+        <div class="s-btn">Booking Sekarang</div>
+      </div>
+    </div>
+    <div class="glow"></div>
+  </div>
+</section>
+
+<!-- ### 4. Fitur: kartu masuk + hover (Motion) ### -->
+<section id="fitur" class="section">
+  <h2 class="split">Semua yang kamu perlukan untuk satu sesi foto</h2>
+  <div class="grid" id="featureGrid">
+    <article class="card"><span class="ico">📅</span><h3>Booking online</h3><p>Pilih tanggal dan jam, tambahkan add-on, total harga langsung terhitung.</p></article>
+    <article class="card"><span class="ico">🎟️</span><h3>Kode promo</h3><p>Salin kode dari banner promo, tempel di form, diskon otomatis dipotong.</p></article>
+    <article class="card"><span class="ico">📸</span><h3>Galeri portofolio</h3><p>Lihat hasil karya studio sebelum memutuskan, foto bisa diperbesar.</p></article>
+    <article class="card"><span class="ico">⭐</span><h3>Ulasan pelanggan</h3><p>Beri rating setelah sesi selesai dan baca pengalaman pelanggan lain.</p></article>
+    <article class="card"><span class="ico">🔔</span><h3>Pengingat jadwal</h3><p>Notifikasi sehari sebelum pemotretan, plus tombol tambah ke kalender.</p></article>
+    <article class="card"><span class="ico">🛡️</span><h3>Admin &amp; User</h3><p>Admin mengelola paket, promo, booking, dan melihat pendapatan. Nomor pelanggan disamarkan.</p></article>
+  </div>
+</section>
+
+<!-- ### 5. Paket ### -->
+<section id="paket" class="section">
+  <h2 class="split">Paket populer</h2>
+  <div class="grid three" id="paketGrid">
+    <article class="card tall"><h3>Wisuda</h3><p class="price">Rp 750.000</p><ul><li>2 jam sesi</li><li>30 foto edit</li><li>Semua file digital</li></ul></article>
+    <article class="card tall featured"><span class="badge">Terlaris</span><h3>Prewedding</h3><p class="price">Rp 2.500.000</p><ul><li>5 jam sesi</li><li>2 lokasi</li><li>80 foto edit</li><li>Album eksklusif</li></ul></article>
+    <article class="card tall"><h3>Keluarga</h3><p class="price">Rp 1.200.000</p><ul><li>3 jam sesi</li><li>50 foto edit</li><li>Cetak 10R</li></ul></article>
+  </div>
+  <p class="note">Contoh paket. Isi sebenarnya diatur Admin di dalam aplikasi.</p>
+</section>
+
+<!-- ### 6. Cara pakai ### -->
+<section id="cara" class="section">
+  <h2 class="split">Tiga langkah, selesai</h2>
+  <ol class="steps" id="steps">
+    <li><b>1</b><div><h3>Daftar &amp; masuk</h3><p>Buat akun dengan email. Sesi tetap tersimpan.</p></div></li>
+    <li><b>2</b><div><h3>Pilih paket &amp; jadwal</h3><p>Isi form booking, masukkan kode promo bila ada.</p></div></li>
+    <li><b>3</b><div><h3>Tunggu konfirmasi</h3><p>Admin menerima booking. Statusnya terlihat di Riwayat.</p></div></li>
+  </ol>
+</section>
+
+<!-- ### 7. Unduh ### -->
+<section id="unduh" class="section download">
+  <h2 class="split">Unduh SnapBook untuk Android</h2>
+  <p class="lead center">File APK gratis. Aktifkan "Instal dari sumber tidak dikenal" jika diminta Android.</p>
+  <a class="btn big" id="dlBtn" href="#" data-download>⬇ Unduh SnapBook.apk</a>
+  <p class="note" id="dlNote"></p>
+</section>
+</main>
+
+<footer class="foot">© <span id="year"></span> SnapBook — proyek UAS Mobile Programming.</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="vendor/motion.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
