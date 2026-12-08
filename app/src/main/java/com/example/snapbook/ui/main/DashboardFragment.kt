@@ -150,7 +150,7 @@ class DashboardFragment : Fragment() {
             }
             when (jenis) {
                 0 -> StudioHelper.resetPendapatan { ok -> context?.let { c -> c.toast(c.getString(if (ok) R.string.pendapatan_direset else R.string.gagal_2)) } }
-                1 -> hapusKoleksi(Constants.COL_BOOKING) { hapusKoleksi(Constants.COL_ULASAN) { StudioHelper.resetPendapatan { } } }
+                1 -> hapusKoleksi(Constants.COL_BOOKING) { hapusKoleksi(Constants.COL_JADWAL) { hapusKoleksi(Constants.COL_ULASAN) { StudioHelper.resetPendapatan { } } } }
                 2 -> hapusKoleksi(Constants.COL_ULASAN) { }
             }
         }.show()

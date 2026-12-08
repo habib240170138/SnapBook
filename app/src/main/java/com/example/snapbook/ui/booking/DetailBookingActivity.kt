@@ -13,6 +13,7 @@ import com.example.snapbook.R
 import com.example.snapbook.databinding.ActivityDetailBookingBinding
 import com.example.snapbook.model.Booking
 import com.example.snapbook.util.Constants
+import com.example.snapbook.util.JadwalHelper
 import com.example.snapbook.util.Session
 import com.example.snapbook.util.StudioHelper
 import com.example.snapbook.util.Utils
@@ -115,11 +116,12 @@ class DetailBookingActivity : AppCompatActivity() {
         b.btnWa.text = if (admin) getString(R.string.hubungi_pelanggan_via_whatsapp) else getString(R.string.chat_admin_segera_hadir)
     }
 
-    // --- 4b. Nomor HP disamarkan jika bukan pemilik booking (Admin bisa ketuk untuk menampilkan) ---
+    // --- 4b. Nomor HP: Admin dan pemilik booking melihat nomor LENGKAP. (User lain tidak bisa membuka
+    //         dokumen booking ini sama sekali - dijaga aturan Firestore - dan hanya melihat jadwal publik) ---
     private var teleponTerbuka = false
     private fun tampilTelepon(bk: Booking) {
         val pemilik = FirebaseAuth.getInstance().currentUser?.uid == bk.userId
-        if (pemilik || teleponTerbuka) {
+        if (pemilik || Session.isAdmin(this) || teleponTerbuka) {
             b.tvTelepon.text = bk.nomorTelepon
             b.tvTelepon.setOnClickListener(null)
         } else {
@@ -133,7 +135,7 @@ class DetailBookingActivity : AppCompatActivity() {
     // --- 5. ADMIN: ubah status ---
     private fun updateStatus(status: String) {
         db.collection(Constants.COL_BOOKING).document(bookingId).update("status", status)
-            .addOnSuccessListener { toast(getString(R.string.status, status)) }
+            .addOnSuccessListener { JadwalHelper.ubahStatus(bookingId, status); toast(getString(R.string.status, status)) }
             .addOnFailureListener { toastError(it) }
     }
 
@@ -144,7 +146,7 @@ class DetailBookingActivity : AppCompatActivity() {
             .setMessage(getString(R.string.booking_akan_dihapus_dan_tidak))
             .setPositiveButton(getString(R.string.batalkan)) { _, _ ->
                 db.collection(Constants.COL_BOOKING).document(bookingId).delete()
-                    .addOnSuccessListener { toast(getString(R.string.booking_dibatalkan)); finish() }
+                    .addOnSuccessListener { JadwalHelper.hapus(bookingId); toast(getString(R.string.booking_dibatalkan)); finish() }
                     .addOnFailureListener { toastError(it) }
             }
             .setNegativeButton(getString(R.string.kembali), null)

@@ -39,6 +39,7 @@
         <!-- ===== 7. BOOKING ===== -->
         <activity android:name=".ui.booking.FormBookingActivity" android:exported="false" />
         <activity android:name=".ui.booking.DetailBookingActivity" android:exported="false" />
+        <activity android:name=".ui.booking.JadwalActivity" android:exported="false" />
 
         <!-- ===== 7b. PROMO (Admin) ===== -->
         <activity android:name=".ui.promo.FormPromoActivity" android:exported="false" />

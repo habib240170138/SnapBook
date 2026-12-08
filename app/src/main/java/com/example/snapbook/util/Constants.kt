@@ -20,6 +20,7 @@ object Constants {
     const val COL_BOOKING = "booking"
     const val COL_PROMO = "promo"
     const val COL_ULASAN = "ulasan"
+    const val COL_JADWAL = "jadwal"       // jadwal terisi (publik, TANPA data pribadi) agar user tidak bentrok
     const val COL_SETTINGS = "settings"   // pengaturan studio (nomor WA admin, reset pendapatan)
     const val DOC_STUDIO = "studio"
 

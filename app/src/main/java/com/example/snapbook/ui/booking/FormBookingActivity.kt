@@ -10,6 +10,7 @@ import com.example.snapbook.databinding.ActivityFormBookingBinding
 import com.example.snapbook.model.Promo
 import com.example.snapbook.util.AddOn
 import com.example.snapbook.util.Constants
+import com.example.snapbook.util.JadwalHelper
 import com.example.snapbook.util.PromoHelper
 import com.example.snapbook.util.Utils
 import com.example.snapbook.util.setupToolbar
@@ -226,14 +227,22 @@ class FormBookingActivity : AppCompatActivity() {
             "totalHarga" to c.total
         )
         val id = bookingId
-        val task = if (id == null) {
+        if (id == null) {
             data["createdAt"] = Date()
             db.collection(Constants.COL_BOOKING).add(data)
+                .addOnSuccessListener { ref ->
+                    JadwalHelper.simpan(ref.id, data)   // jadwal publik (tanpa nomor HP/lokasi)
+                    toast(getString(R.string.booking_tersimpan)); finish()
+                }
+                .addOnFailureListener { setLoading(false); toastError(it) }
         } else {
             db.collection(Constants.COL_BOOKING).document(id).update(data)
+                .addOnSuccessListener {
+                    JadwalHelper.simpan(id, data)
+                    toast(getString(R.string.booking_tersimpan)); finish()
+                }
+                .addOnFailureListener { setLoading(false); toastError(it) }
         }
-        task.addOnSuccessListener { toast(getString(R.string.booking_tersimpan)); finish() }
-            .addOnFailureListener { setLoading(false); toastError(it) }
     }
 
     private fun setLoading(loading: Boolean) {

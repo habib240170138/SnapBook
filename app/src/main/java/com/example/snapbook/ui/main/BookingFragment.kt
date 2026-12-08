@@ -13,6 +13,8 @@ import com.example.snapbook.R
 import com.example.snapbook.databinding.FragmentListBinding
 import com.example.snapbook.model.Booking
 import com.example.snapbook.ui.booking.DetailBookingActivity
+import com.example.snapbook.ui.booking.JadwalActivity
+import com.example.snapbook.util.JadwalHelper
 import com.example.snapbook.util.ChipHelper
 import com.example.snapbook.util.Constants
 import com.example.snapbook.util.ListState
@@ -51,7 +53,7 @@ class BookingFragment : Fragment() {
         state.loading()
         b.tvTitle.text = if (admin) getString(R.string.kelola_booking) else getString(R.string.riwayat_booking)
         b.tvTitle.munculPerKataSaatTerlihat()   // judul muncul per kata
-        b.tvEmpty.text = getString(R.string.belum_ada_booking)
+        b.tvEmpty.text = getString(if (admin) R.string.belum_ada_booking else R.string.belum_ada_booking_user)
 
         adapter = BookingAdapter(admin) {
             startActivity(Intent(requireContext(), DetailBookingActivity::class.java)
@@ -67,8 +69,12 @@ class BookingFragment : Fragment() {
         b.chipScroll.visibleIf(true)
         ChipHelper.setup(b.chipGroup, listOf("Semua") + Constants.DAFTAR_STATUS) { status = it; terapkan() }
 
-        // Tombol + dihilangkan. User membuat booking lewat Paket > Detail Paket > Booking Sekarang
-        b.fab.visibleIf(false)
+        // Admin: tanpa tombol. User: tombol kalender = lihat JADWAL TERISI orang lain (agar tidak bentrok).
+        // Booking dibuat lewat Paket > Detail Paket > Booking Sekarang
+        b.fab.visibleIf(!admin)
+        b.fab.setImageResource(R.drawable.ic_calendar)
+        b.fab.contentDescription = getString(R.string.jadwal_terisi)
+        b.fab.setOnClickListener { startActivity(Intent(requireContext(), JadwalActivity::class.java)) }
     }
 
     // --- 3. Data realtime. ADMIN: semua booking. USER: hanya miliknya ---
@@ -90,6 +96,7 @@ class BookingFragment : Fragment() {
             semua = snap?.documents?.mapNotNull { d ->
                 d.toObject(Booking::class.java)?.also { it.bookingId = d.id }
             }?.sortedByDescending { it.createdAt?.time ?: 0L } ?: emptyList()
+            if (admin) JadwalHelper.sinkronSemua(semua)   // sekali per sesi: melengkapi jadwal booking lama
             terapkan()
         }
     }

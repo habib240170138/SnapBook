@@ -11,6 +11,10 @@
     <string name="batalkan_booking">Batalkan booking?</string>
     <string name="batalkan_booking_2">Batalkan Booking</string>
     <string name="belum_ada_booking">Belum ada booking</string>
+    <string name="belum_ada_booking_user">Kamu belum punya booking.\nKetuk tombol kalender untuk melihat jadwal yang sudah terisi.</string>
+    <string name="jadwal_terisi">Jadwal Terisi</string>
+    <string name="jadwal_kosong">Belum ada jadwal terisi.\nSemua tanggal masih tersedia.</string>
+    <string name="jadwal_milikmu">Kamu</string>
     <string name="belum_ada_foto">Belum ada foto</string>
     <string name="belum_ada_promo">Belum ada promo</string>
     <string name="belum_punya_akun_daftar">Belum punya akun? Daftar</string>

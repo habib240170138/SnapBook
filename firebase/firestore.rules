@@ -48,6 +48,20 @@ service cloud.firestore {
                       && resource.data.status == 'Menunggu');
     }
 
+    // ===== 4b. jadwal: jadwal PUBLIK (tanpa nomor HP/lokasi/harga). Semua login boleh baca =====
+    // Dibuat/diubah oleh pemilik booking (atau admin). Hapus oleh pemilik atau admin.
+    match /jadwal/{id} {
+      allow read: if isSignedIn();
+      allow create: if isAdmin() || (isSignedIn()
+                    && request.resource.data.userId == request.auth.uid
+                    && get(/databases/$(database)/documents/booking/$(id)).data.userId == request.auth.uid);
+      allow update: if isAdmin() || (isSignedIn()
+                    && resource.data.userId == request.auth.uid
+                    && request.resource.data.userId == request.auth.uid
+                    && request.resource.data.status == 'Menunggu');
+      allow delete: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+    }
+
     // ===== 5. ulasan: ID dokumen = bookingId. Hanya pemilik booking berstatus Selesai, sekali kirim =====
     match /ulasan/{bookingId} {
       allow read: if isSignedIn();
